@@ -5,48 +5,637 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personalised massage and beauty therapy at Bodycare by Drea in Newtown, Powys.">
+    <meta name="theme-color" content="#FAF7F6">
+
     <title>Bodycare by Drea</title>
+
     <link rel="stylesheet" href="index.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
     <header>
-        <h1>Bodycare by Drea</h1>
+        <a class="brand" href="#home" aria-label="Bodycare by Drea home">
+            <span class="logo-outline">
+                <img src="Images/logo.jpg" alt="" class="logo" width="684" height="678" decoding="async">
+            </span>
+            <span class="brand-copy">
+                <span class="brand-kicker">Massage &amp; beauty therapy</span>
+                <h1>Bodycare by Drea</h1>
+            </span>
+        </a>
 
-        <nav>
-            <ul>
+        <button class="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-navigation" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+            <ul class="site-nav__links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#hours">Hours</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <a class="site-nav__booking"
+               href="https://www.fresha.com/book-now/bodycare-by-drea-gl5a6uf6/all-offer?share&pId=876864"
+               target="_blank" rel="noopener noreferrer">
+                Book now <span aria-hidden="true">↗</span>
+            </a>
         </nav>
     </header>
 
+    <aside class="section-guide" id="section-guide" aria-label="Section navigation">
+        <nav class="section-guide__nav" aria-label="Page sections">
+            <div class="section-guide__header">
+                <p class="section-guide__title">On this page</p>
+                <button class="section-guide__close" type="button" aria-label="Close section navigation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 6 12 12M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </div>
+            <ul class="section-guide__links">
+                <li>
+                    <a href="#home">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#services">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">Services</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#testimonials">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">Reviews</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#hours">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">Hours</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact">
+                        <span class="section-guide__indicator" aria-hidden="true"></span>
+                        <span class="section-guide__label">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <button class="section-guide__backdrop" type="button"
+            aria-label="Close section navigation" aria-hidden="true" tabindex="-1"></button>
+    <button class="section-guide__toggle" type="button" aria-controls="section-guide"
+            aria-expanded="false" aria-label="Open section navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span class="section-guide__toggle-label">Home</span>
+    </button>
+
     <main>
 
-        <section id="home">
-            <h2>Home</h2>
+        <!-- HOME -->
+        <section id="home" class="hero reveal">
+            <div class="hero__copy">
+                <p class="eyebrow">A little time, just for you</p>
+                <h2>Relax, unwind and feel renewed.</h2>
+
+                <p>
+                    Welcome to Bodycare by Drea, an independent massage and
+                    beauty therapy business based in Newtown, Powys.
+                </p>
+
+                <p>
+                    Offering personalised treatments, from therapeutic
+                    massages to relaxing deluxe facials, every appointment
+                    is an opportunity to take some time for yourself.
+                </p>
+
+                <p>
+                    Whether you're looking to ease tension or simply enjoy
+                    a moment of calm, every treatment is tailored to your needs.
+                </p>
+
+                <div class="hero__actions">
+                    <a class="button button--primary"
+                       href="https://www.fresha.com/book-now/bodycare-by-drea-gl5a6uf6/all-offer?share&pId=876864"
+                       target="_blank" rel="noopener noreferrer">
+                        Book an appointment <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button button--quiet" href="#services">
+                        Explore treatments <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <p class="review-summary">
+                    <span class="review-summary__stars" aria-hidden="true">★★★★★</span>
+                    <a href="#testimonials">Rated 5.0/5 on Fresha · 25 customer reviews</a>
+                </p>
+            </div>
+
+            <div class="hero__visual" aria-hidden="true">
+                <div class="hero__orb"></div>
+                <div class="hero-art-card">
+                    <span class="hero-art-card__monogram">BD</span>
+                    <span class="hero-art-card__eyebrow">BODYCARE BY DREA</span>
+                    <p class="hero-art-card__title">Make space<br>to exhale.</p>
+                    <span class="hero-art-card__footer">Massage · Beauty therapy</span>
+                </div>
+                <span class="hero__location">Newtown, Powys</span>
+            </div>
         </section>
 
-        <section id="about">
-            <h2>About</h2>
+
+        <!-- ABOUT -->
+        <section id="about" class="content-section reveal">
+            <h2>About Drea</h2>
+
+            <h3>Personalised care, focused on you.</h3>
+
+            <p>
+                Established in February 2023, Bodycare by Drea is an
+                independent massage and beauty therapy business run by Drea.
+            </p>
+
+            <p>
+                Having studied Beauty Therapy Levels 2 and 3 at Newtown
+                College, Drea has developed a business centred around
+                individual care and attention.
+            </p>
+
+            <p>
+                Every treatment is approached with your comfort and
+                preferences in mind, creating a welcoming and relaxing
+                experience.
+            </p>
         </section>
 
-        <section id="services">
-            <h2>Services</h2>
+
+        <!-- SERVICES -->
+        <section id="services" class="content-section services-section reveal">
+            <h2>Our Treatments</h2>
+
+            <h3>Treatments designed around your wellbeing.</h3>
+
+            <p>
+                A selection of therapeutic massages and deluxe facials,
+                using different techniques to create a personalised
+                and relaxing experience.
+            </p>
+
+            <div class="service-list">
+                <div class="service">
+                    <span class="service__category">Massage</span>
+                    <h3>Therapeutic Massage</h3>
+                    <p>
+                        Warming and cooling techniques designed to help
+                        ease tension and discomfort.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <span class="service__category">Focused massage</span>
+                    <h3>Back, Neck and Shoulder Massage</h3>
+                    <p>
+                        Focused attention on areas where tension commonly
+                        builds, with optional scalp massage and heated
+                        bamboo techniques.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <span class="service__category">Head massage</span>
+                    <h3>Indian Head Massage</h3>
+                    <p>
+                        A calming treatment combining massage techniques
+                        and heat treatments.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <span class="service__category">Facial</span>
+                    <h3>Deluxe Kaeso Facial</h3>
+                    <p>
+                        A refreshing facial including cleansing, exfoliation,
+                        steam and facial massage.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <span class="service__category">Combined treatment</span>
+                    <h3>Combination Treatments</h3>
+                    <p>
+                        Combined treatments such as the Back and Facial
+                        Deluxe Pamper for a longer, relaxing experience.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                Browse the full treatment list and availability through
+                the online booking page.
+            </p>
+
+            <p>
+                Appointments can be booked online through Fresha.
+                Payment in person is preferred to help avoid additional
+                online payment fees.
+            </p>
+
+            <a class="button button--primary"
+               href="https://www.fresha.com/book-now/bodycare-by-drea-gl5a6uf6/all-offer?share&pId=876864"
+               target="_blank" rel="noopener noreferrer">
+                View Treatments & Book
+            </a>
         </section>
 
-        <section id="contact">
-            <h2>Contact</h2>
+
+        <!-- REVIEWS -->
+        <section id="testimonials" class="content-section testimonials-section reveal">
+            <h2>Client Reviews</h2>
+
+            <h3>What our clients say.</h3>
+
+            <p>
+                Bodycare by Drea is rated 5.0 out of 5 on Fresha,
+                based on 25 customer reviews.
+            </p>
+
+            <div class="review-grid">
+                <div class="review">
+                    <h3 aria-label="5 out of 5 stars">★★★★★</h3>
+                    <p>
+                        "Drea was so welcoming and friendly, the massage
+                        was incredible, left really relaxed, can't wait
+                        for my next appointment."
+                    </p>
+                    <strong>Alice R.</strong>
+                </div>
+
+                <div class="review">
+                    <h3 aria-label="5 out of 5 stars">★★★★★</h3>
+                    <p>
+                        "She really took the time to listen to our troubled
+                        areas ... and tailored everything perfectly."
+                    </p>
+                    <strong>Beth P.</strong>
+                </div>
+
+                <div class="review">
+                    <h3 aria-label="5 out of 5 stars">★★★★★</h3>
+                    <p>
+                        "Best massage ever. Heated bamboo sticks amazing
+                        and so relaxing. Booked in again already."
+                    </p>
+                    <strong>Becky S.</strong>
+                </div>
+
+                <div class="review">
+                    <h3 aria-label="5 out of 5 stars">★★★★★</h3>
+                    <p>
+                        "Drea is very professional, knowledgeable and
+                        personable ... a calming and relaxing experience."
+                    </p>
+                    <strong>Sasha S.</strong>
+                </div>
+            </div>
+
+            <a class="button button--secondary"
+               href="https://www.fresha.com/book-now/bodycare-by-drea-gl5a6uf6/all-offer?share&pId=876864"
+               target="_blank" rel="noopener noreferrer">
+                Read More Reviews
+            </a>
+        </section>
+
+
+        <!-- HOURS -->
+        <section id="hours" class="content-section hours-section reveal">
+            <h2>Working Hours</h2>
+            <table class="hours-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Usual working hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Monday</th><td>10:30–19:00</td></tr>
+                    <tr><th scope="row">Tuesday</th><td>Closed</td></tr>
+                    <tr><th scope="row">Wednesday</th><td>10:30–19:00</td></tr>
+                    <tr><th scope="row">Thursday</th><td>10:30–19:00</td></tr>
+                    <tr><th scope="row">Friday</th><td>10:30–19:00</td></tr>
+                    <tr><th scope="row">Saturday</th><td>16:00–19:00</td></tr>
+                    <tr><th scope="row">Sunday</th><td>15:00–19:00</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact-section reveal">
+            <div class="contact-section__intro">
+                <p class="eyebrow">Your time starts here</p>
+                <h2>Get in touch</h2>
+                <h3>Take some time for yourself.</h3>
+                <p>
+                    Get in touch with Drea to enquire about treatments,
+                    ask a question or arrange your next appointment.
+                </p>
+                <a class="button button--primary"
+                   href="https://www.fresha.com/book-now/bodycare-by-drea-gl5a6uf6/all-offer?share&pId=876864"
+                   target="_blank" rel="noopener noreferrer">
+                    Book an appointment <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <p class="contact-card__label">Find the treatment room</p>
+                <p>
+                    <strong>39 Broad Street</strong><br>
+                    Newtown, Powys, SY16 2BQ
+                </p>
+                <a class="contact-card__link"
+                   href="https://maps.google.com/?q=39+Broad+Street,+Newtown,+Powys,+SY16+2BQ"
+                   target="_blank" rel="noopener noreferrer">
+                    Get directions <span aria-hidden="true">↗</span>
+                </a>
+                <p class="contact-card__note">
+                    The treatment room is located upstairs, through the
+                    shared entrance with Clippers hair salon.
+                </p>
+                <p class="contact-card__label">Call Drea</p>
+                <span class="contact-card__phone">07522 866323</span>
+                <p class="contact-card__note">Gift vouchers are also available.</p>
+            </div>
         </section>
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Bodycare by Drea</p>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <a href="#home">Bodycare by Drea</a>
+                <p>Massage &amp; beauty therapy in Newtown, Powys.</p>
+            </div>
+            <div class="site-footer__links" role="navigation" aria-label="Footer navigation">
+                <a href="#services">Treatments</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#hours">Hours</a>
+                <a href="#contact">Contact</a>
+                <span>Call Drea: 07522 866323</span>
+            </div>
+            <p class="site-footer__copyright">&copy; 2026 Bodycare by Drea. All rights reserved.</p>
+        </div>
     </footer>
+
+    <button id="backToTop" title="Back to top" aria-label="Back to top">
+        <img data-src="Images/back-to-top.webp" alt="" width="22" height="22" decoding="async">
+    </button>
+
+    <script>
+        document.documentElement.classList.add("js");
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const siteNavigation = document.getElementById("site-navigation");
+        const backToTop = document.getElementById("backToTop");
+        const backToTopImage = backToTop.querySelector("img");
+        const sectionGuide = document.getElementById("section-guide");
+        const sectionGuideToggle = document.querySelector(".section-guide__toggle");
+        const sectionGuideClose = document.querySelector(".section-guide__close");
+        const sectionGuideToggleLabel = document.querySelector(".section-guide__toggle-label");
+        const sectionGuideBackdrop = document.querySelector(".section-guide__backdrop");
+        const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+        const sectionGuideLinks = document.querySelectorAll(".section-guide__links a[href^='#']");
+        const sections = document.querySelectorAll("main section[id]");
+
+        const setNavigationOpen = (isOpen) => {
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+            siteNavigation.classList.toggle("is-open", isOpen);
+        };
+
+        const setSectionGuideOpen = (isOpen, restoreFocus = true) => {
+            sectionGuide.classList.toggle("is-open", isOpen);
+            sectionGuideToggle.setAttribute("aria-expanded", String(isOpen));
+            sectionGuideToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close section navigation"
+                    : `Open section navigation. Current section: ${sectionGuideToggleLabel.textContent}`
+            );
+            sectionGuideBackdrop.classList.toggle("is-visible", isOpen);
+            document.body.classList.toggle("section-guide-open", isOpen);
+            sectionGuide.inert = !isOpen && window.innerWidth <= 1400;
+
+            if (isOpen) {
+                sectionGuideClose.focus();
+            } else if (restoreFocus) {
+                sectionGuideToggle.focus();
+            }
+        };
+
+        setSectionGuideOpen(false, false);
+
+        menuToggle.addEventListener("click", () => {
+            setNavigationOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        sectionGuideToggle.addEventListener("click", () => {
+            setSectionGuideOpen(sectionGuideToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        sectionGuideClose.addEventListener("click", () => setSectionGuideOpen(false));
+        sectionGuideBackdrop.addEventListener("click", () => setSectionGuideOpen(false));
+
+        sectionGuide.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", () => {
+                if (sectionGuide.classList.contains("is-open")) {
+                    setSectionGuideOpen(false);
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (!sectionGuide.classList.contains("is-open")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                setSectionGuideOpen(false);
+                return;
+            }
+
+            if (event.key === "Tab") {
+                const focusable = sectionGuide.querySelectorAll('a[href], button:not([disabled])');
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        siteNavigation.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", () => setNavigationOpen(false));
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setNavigationOpen(false);
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 860) {
+                setNavigationOpen(false);
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            const isOpen = sectionGuide.classList.contains("is-open");
+            if (window.innerWidth > 1400) {
+                if (isOpen) {
+                    setSectionGuideOpen(false, false);
+                }
+                sectionGuide.inert = false;
+                if (isOpen || document.activeElement === sectionGuideToggle) {
+                    sectionGuideLinks[0].focus();
+                }
+            } else {
+                sectionGuide.inert = !isOpen;
+                if (!isOpen && sectionGuide.contains(document.activeElement)) {
+                    sectionGuideToggle.focus();
+                }
+            }
+        });
+
+        let backToTopVisible = false;
+        const updateScrollState = () => {
+            const isVisible = window.scrollY > 300;
+            if (isVisible === backToTopVisible) {
+                return;
+            }
+
+            backToTopVisible = isVisible;
+            if (isVisible && !backToTopImage.hasAttribute("src")) {
+                backToTopImage.src = backToTopImage.dataset.src;
+            }
+            backToTop.classList.toggle("show", isVisible);
+        };
+
+        window.addEventListener("scroll", updateScrollState, { passive: true });
+        window.addEventListener("resize", updateScrollState);
+        window.addEventListener("pageshow", updateScrollState);
+        updateScrollState();
+
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        const updateActiveSection = () => {
+            const activationPoint = window.innerHeight * 0.35;
+            const sectionPositions = Array.from(sections, (section) => {
+                const rect = section.getBoundingClientRect();
+                const distance = activationPoint < rect.top
+                    ? rect.top - activationPoint
+                    : activationPoint > rect.bottom
+                        ? activationPoint - rect.bottom
+                        : 0;
+
+                return { section, rect, distance };
+            });
+
+            sectionPositions.sort((first, second) =>
+                first.distance - second.distance || first.rect.top - second.rect.top
+            );
+
+            const activeId = sectionPositions[0].section.id;
+            [...navLinks, ...sectionGuideLinks].forEach((link) => {
+                if (link.hash === `#${activeId}`) {
+                    link.setAttribute("aria-current", "location");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+
+            const activeGuideLink = Array.from(sectionGuideLinks).find(
+                (link) => link.hash === `#${activeId}`
+            );
+            if (activeGuideLink) {
+                const activeLabel = activeGuideLink.querySelector(".section-guide__label").textContent.trim();
+                sectionGuideToggleLabel.textContent = activeLabel;
+                if (!sectionGuide.classList.contains("is-open")) {
+                    sectionGuideToggle.setAttribute(
+                        "aria-label",
+                        `Open section navigation. Current section: ${activeLabel}`
+                    );
+                }
+            }
+        };
+
+        let sectionObserver;
+        const observeSections = () => {
+            if (sectionObserver) {
+                sectionObserver.disconnect();
+            }
+
+            const activationPoint = Math.round(window.innerHeight * 0.35);
+            const bottomInset = Math.max(0, window.innerHeight - activationPoint - 1);
+            sectionObserver = new IntersectionObserver(updateActiveSection, {
+                rootMargin: `-${activationPoint}px 0px -${bottomInset}px 0px`
+            });
+
+            sections.forEach((section) => sectionObserver.observe(section));
+        };
+
+        window.addEventListener("resize", observeSections);
+        observeSections();
+
+        const revealTargets = document.querySelectorAll(".reveal");
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealTargets.forEach((target) => revealObserver.observe(target));
+    </script>
 
 </body>
 </html>
