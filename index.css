@@ -5,13 +5,158 @@
     --rose: #CEADB2;
     --rose-deep: #8F5861;
     --rose-dark: #73444C;
+    --accent-text: #A66F4A;
+    --contact-accent: var(--rose);
     --blush: #F2E4E5;
     --cream: #FAF7F6;
     --white: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-soft: #FBF5F4;
+    --page-background:
+        radial-gradient(ellipse at 4% 8%, rgba(206, 173, 178, 0.2), transparent 28rem),
+        radial-gradient(ellipse at 96% 42%, rgba(183, 139, 142, 0.12), transparent 32rem),
+        var(--cream);
+    --header-background: rgba(255, 255, 255, 0.86);
+    --header-border: rgba(69, 59, 61, 0.08);
+    --header-shadow: 0 5px 24px rgba(69, 59, 61, 0.04);
+    --section-background: rgba(255, 255, 255, 0.92);
+    --section-border: rgba(69, 59, 61, 0.08);
+    --hero-background:
+        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.72), transparent 18rem),
+        linear-gradient(125deg, #FFFFFF 4%, #FBF2F1 56%, #F0DDDF 100%);
+    --service-background: linear-gradient(145deg, #FFFFFF, #FBF5F4);
+    --review-background: linear-gradient(145deg, #FFFFFF, #FBF7F6);
+    --contact-background:
+        radial-gradient(circle at 100% 0, rgba(206, 173, 178, 0.2), transparent 23rem),
+        var(--surface);
+    --contact-card-background: linear-gradient(145deg, var(--ink), #5B4C4F);
+    --footer-background: var(--ink);
+    --section-guide-background: var(--ink);
+    --button-secondary-background: rgba(255, 255, 255, 0.68);
+    --location-background: rgba(255, 255, 255, 0.86);
+    --logo-surface: #FFFFFF;
+    --logo-border: rgba(143, 88, 97, 0.3);
+    --logo-shadow: 0 5px 14px rgba(69, 59, 61, 0.1);
+    --button-primary-background: var(--rose-deep);
+    --button-hover-background: var(--rose-dark);
+    --button-text: var(--white);
     --line: rgba(69, 59, 61, 0.1);
     --shadow: 0 18px 50px rgba(69, 59, 61, 0.08);
     --shadow-hover: 0 22px 48px rgba(69, 59, 61, 0.14);
     --radius: 24px;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #F3ECEE;
+    --ink-soft: #CEC3C5;
+    --rose: #D5A8AE;
+    --rose-deep: #D2A0A8;
+    --rose-dark: #8F5861;
+    --accent-text: #E2B68D;
+    --contact-accent: var(--rose);
+    --blush: #3A2F32;
+    --cream: #211D1F;
+    --line: rgba(255, 255, 255, 0.16);
+    --surface: #2B2426;
+    --surface-soft: #342B2D;
+    --page-background:
+        radial-gradient(ellipse at 4% 8%, rgba(143, 88, 97, 0.12), transparent 28rem),
+        radial-gradient(ellipse at 96% 42%, rgba(143, 88, 97, 0.08), transparent 32rem),
+        var(--cream);
+    --header-background: rgba(35, 29, 31, 0.9);
+    --header-border: rgba(255, 255, 255, 0.12);
+    --header-shadow: 0 5px 24px rgba(0, 0, 0, 0.25);
+    --section-background: rgba(43, 36, 38, 0.96);
+    --section-border: rgba(255, 255, 255, 0.12);
+    --hero-background:
+        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.06), transparent 18rem),
+        linear-gradient(125deg, #302729 4%, #292224 56%, #382B2E 100%);
+    --service-background: linear-gradient(145deg, #342B2D, #2A2325);
+    --review-background: linear-gradient(145deg, #302729, #282224);
+    --contact-background:
+        radial-gradient(circle at 100% 0, rgba(206, 173, 178, 0.08), transparent 23rem),
+        var(--surface);
+    --contact-card-background: linear-gradient(145deg, #171416, #34282B);
+    --footer-background: #171416;
+    --section-guide-background: #292224;
+    --button-secondary-background: rgba(255, 255, 255, 0.06);
+    --location-background: rgba(47, 39, 41, 0.92);
+    --button-primary-background: #73444C;
+    --button-hover-background: #8F5861;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+html[data-contrast="high"]:not([data-theme="dark"]) {
+    --ink: #000000;
+    --ink-soft: #171717;
+    --rose: #74172B;
+    --rose-deep: #5B1225;
+    --rose-dark: #3D0A17;
+    --accent-text: #5B1225;
+    --contact-accent: #FFD4DA;
+    --blush: #FFF4F6;
+    --cream: #FFFFFF;
+    --line: #000000;
+    --surface: #FFFFFF;
+    --surface-soft: #FFFFFF;
+    --page-background: #FFFFFF;
+    --header-background: #FFFFFF;
+    --header-border: #000000;
+    --header-shadow: none;
+    --section-background: #FFFFFF;
+    --section-border: #000000;
+    --hero-background: #FFFFFF;
+    --service-background: #FFFFFF;
+    --review-background: #FFFFFF;
+    --contact-background: #FFFFFF;
+    --contact-card-background: #000000;
+    --footer-background: #000000;
+    --section-guide-background: #000000;
+    --button-secondary-background: #FFFFFF;
+    --location-background: #FFFFFF;
+    --button-primary-background: #5B1225;
+    --button-hover-background: #3D0A17;
+    --button-text: #FFFFFF;
+    --shadow: none;
+    --shadow-hover: none;
+}
+
+html[data-theme="dark"][data-contrast="high"] {
+    color-scheme: dark;
+    --ink: #FFFFFF;
+    --ink-soft: #FFFFFF;
+    --rose: #FFD4DA;
+    --rose-deep: #FFD4DA;
+    --rose-dark: #FFD4DA;
+    --accent-text: #FFD4DA;
+    --contact-accent: #FFD4DA;
+    --blush: #101010;
+    --cream: #000000;
+    --line: #FFFFFF;
+    --surface: #000000;
+    --surface-soft: #000000;
+    --page-background: #000000;
+    --header-background: #000000;
+    --header-border: #FFFFFF;
+    --header-shadow: none;
+    --section-background: #000000;
+    --section-border: #FFFFFF;
+    --hero-background: #000000;
+    --service-background: #000000;
+    --review-background: #000000;
+    --contact-background: #000000;
+    --contact-card-background: #000000;
+    --footer-background: #000000;
+    --section-guide-background: #000000;
+    --button-secondary-background: #000000;
+    --location-background: #000000;
+    --button-primary-background: #FFD4DA;
+    --button-hover-background: #FFD4DA;
+    --button-text: #000000;
+    --shadow: none;
+    --shadow-hover: none;
 }
 
 * {
@@ -27,10 +172,7 @@ html {
 
 body {
     overflow-x: clip;
-    background:
-        radial-gradient(ellipse at 4% 8%, rgba(206, 173, 178, 0.2), transparent 28rem),
-        radial-gradient(ellipse at 96% 42%, rgba(183, 139, 142, 0.12), transparent 32rem),
-        var(--cream);
+    background: var(--page-background);
     color: var(--ink);
     font-family: "DM Sans", sans-serif;
     line-height: 1.7;
@@ -68,11 +210,11 @@ header {
     justify-content: space-between;
     gap: clamp(12px, 2vw, 28px);
     padding: 12px clamp(18px, 5vw, 72px);
-    border-bottom: 1px solid rgba(69, 59, 61, 0.08);
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 5px 24px rgba(69, 59, 61, 0.04);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--header-border);
+    background: var(--header-background);
+    box-shadow: var(--header-shadow);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -89,10 +231,10 @@ header {
     display: inline-block;
     overflow: hidden;
     padding: 4px;
-    border: 1px solid rgba(143, 88, 97, 0.24);
+    border: 1px solid var(--logo-border);
     border-radius: 14px;
-    background: var(--white);
-    box-shadow: 0 5px 14px rgba(69, 59, 61, 0.1);
+    background: var(--logo-surface);
+    box-shadow: var(--logo-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -104,6 +246,7 @@ header {
 .logo {
     width: 62px;
     object-fit: contain;
+    filter: contrast(1.08) saturate(1.12);
     clip-path: inset(5% 5% 25% 5%);
 }
 
@@ -190,9 +333,9 @@ header {
     padding: 0 22px;
     border: 1px solid transparent;
     border-radius: 999px;
-    background: var(--rose-deep);
+    background: var(--button-primary-background);
     box-shadow: 0 8px 20px rgba(143, 88, 97, 0.2);
-    color: var(--white);
+    color: var(--button-text);
     font-size: 0.9rem;
     font-weight: 700;
     text-align: center;
@@ -209,13 +352,13 @@ header {
 .site-nav__booking:hover,
 .button--primary:hover {
     transform: translateY(-2px);
-    background: var(--rose-dark);
+    background: var(--button-hover-background);
     box-shadow: 0 12px 24px rgba(115, 68, 76, 0.23);
 }
 
 .button--secondary {
     border-color: rgba(143, 88, 97, 0.22);
-    background: rgba(255, 255, 255, 0.68);
+    background: var(--button-secondary-background);
     box-shadow: none;
     color: var(--rose-deep);
 }
@@ -223,7 +366,7 @@ header {
 .button--secondary:hover,
 .button--quiet:hover {
     transform: translateY(-2px);
-    background: var(--white);
+    background: var(--surface-soft);
     box-shadow: 0 8px 20px rgba(69, 59, 61, 0.08);
 }
 
@@ -246,7 +389,7 @@ header {
     gap: 5px;
     border: 1px solid var(--line);
     border-radius: 50%;
-    background: var(--white);
+    background: var(--surface);
     cursor: pointer;
 }
 
@@ -254,7 +397,7 @@ header {
     width: 18px;
     height: 2px;
     border-radius: 2px;
-    background: var(--ink);
+    background: var(--section-guide-background);
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -280,12 +423,18 @@ header {
     max-height: calc(100vh - 36px);
     padding: 8px;
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 14px;
-    background: var(--ink);
+    background: var(--section-guide-background);
     box-shadow: 0 8px 24px rgba(69, 59, 61, 0.18);
     transform: translateY(-50%);
     transition: transform 0.22s ease;
+}
+
+.section-guide::-webkit-scrollbar {
+    display: none;
 }
 
 .section-guide__nav {
@@ -300,12 +449,15 @@ header {
 }
 
 .section-guide__title {
+    min-width: 0;
     margin: 4px 10px 8px;
+    overflow: hidden;
     color: rgba(255, 255, 255, 0.62);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.11em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .section-guide__close {
@@ -327,7 +479,57 @@ header {
     stroke-width: 1.8;
 }
 
+.section-guide__list {
+    position: relative;
+}
+
+.section-guide__scroll-track {
+    position: absolute;
+    top: 21px;
+    bottom: 21px;
+    left: 13px;
+    width: 1px;
+    pointer-events: none;
+    transition: left 0.22s ease;
+}
+
+.section-guide__scroll-track::before {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.3);
+    content: "";
+}
+
+.section-guide__scroll-thumb {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    background: #65B889;
+    box-shadow: 0 0 0 2px rgba(101, 184, 137, 0.2);
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    transform: translate(-50%, -50%);
+}
+
+.section-guide__scroll-thumb:hover,
+.section-guide__scroll-thumb:focus-visible {
+    box-shadow: 0 0 0 4px rgba(101, 184, 137, 0.28);
+}
+
+.section-guide__scroll-thumb.is-dragging {
+    cursor: grabbing;
+}
+
 .section-guide__links {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 4px;
     margin: 0;
@@ -345,6 +547,7 @@ header {
     border: 1px solid transparent;
     border-radius: 9px;
     color: rgba(255, 255, 255, 0.78);
+    cursor: pointer;
     text-decoration: none;
     transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
@@ -355,12 +558,12 @@ header {
 }
 
 .section-guide__indicator {
-    width: 3px;
-    height: 19px;
-    flex: 0 0 3px;
-    border-radius: 2px;
-    background: transparent;
-    transition: background-color 0.18s ease;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.52);
+    transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 .section-guide__links a[aria-current="location"] {
@@ -371,6 +574,7 @@ header {
 
 .section-guide__links a[aria-current="location"] .section-guide__indicator {
     background: var(--rose);
+    transform: scale(1.2);
 }
 
 .section-guide__label {
@@ -391,6 +595,42 @@ header {
 .section-guide__toggle,
 .section-guide__backdrop {
     display: none;
+}
+
+@media (min-width: 1401px) and (hover: hover) {
+    .section-guide {
+        width: 48px;
+        transition: width 0.22s ease, transform 0.22s ease;
+    }
+
+    .section-guide.is-hovered,
+    .section-guide:focus-within,
+    .section-guide.is-dragging {
+        width: 172px;
+    }
+
+    .section-guide__title,
+    .section-guide__label {
+        max-width: 120px;
+        transition: max-width 0.22s ease, opacity 0.15s ease;
+    }
+
+    .section-guide:not(.is-hovered):not(:focus-within):not(.is-dragging) .section-guide__header {
+        justify-content: center;
+    }
+
+    .section-guide:not(.is-hovered):not(:focus-within):not(.is-dragging) .section-guide__title,
+    .section-guide:not(.is-hovered):not(:focus-within):not(.is-dragging) .section-guide__label {
+        max-width: 0;
+        opacity: 0;
+    }
+
+    .section-guide:not(.is-hovered):not(:focus-within):not(.is-dragging) .section-guide__links a {
+        justify-content: flex-start;
+        gap: 0;
+        padding-right: 0;
+        padding-left: 10px;
+    }
 }
 
 @media (max-width: 1400px) {
@@ -436,6 +676,11 @@ header {
         min-height: 48px;
     }
 
+    .section-guide__scroll-track {
+        top: 24px;
+        bottom: 24px;
+    }
+
     .section-guide__backdrop {
         position: fixed;
         inset: 0;
@@ -463,20 +708,29 @@ header {
         z-index: 1310;
         display: flex;
         min-width: 48px;
+        width: 48px;
         max-width: calc(100vw - 20px);
         min-height: 44px;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 0 12px;
+        gap: 0;
+        padding: 0 14px;
         border: 1px solid rgba(255, 255, 255, 0.28);
         border-left: 0;
         border-radius: 0 12px 12px 0;
-        background: var(--ink);
+        background: var(--section-guide-background);
         box-shadow: 0 6px 16px rgba(48, 38, 41, 0.2);
         color: var(--white);
         cursor: pointer;
         transform: translateY(-50%);
+        transition: width 0.18s ease, gap 0.18s ease, padding 0.18s ease;
+    }
+
+    .section-guide__toggle:hover,
+    .section-guide__toggle:focus-visible {
+        width: 130px;
+        gap: 8px;
+        padding: 0 12px;
     }
 
     .section-guide__toggle svg {
@@ -491,12 +745,20 @@ header {
     }
 
     .section-guide__toggle-label {
-        max-width: 110px;
+        max-width: 0;
         overflow: hidden;
+        opacity: 0;
         font-size: 0.82rem;
         font-weight: 600;
         text-overflow: ellipsis;
         white-space: nowrap;
+        transition: max-width 0.18s ease, opacity 0.15s ease;
+    }
+
+    .section-guide__toggle:hover .section-guide__toggle-label,
+    .section-guide__toggle:focus-visible .section-guide__toggle-label {
+        max-width: 90px;
+        opacity: 1;
     }
 
     .section-guide.is-open ~ .section-guide__toggle {
@@ -524,9 +786,9 @@ section {
     position: relative;
     margin-bottom: clamp(18px, 3vw, 34px);
     padding: clamp(28px, 5vw, 68px);
-    border: 1px solid rgba(69, 59, 61, 0.08);
+    border: 1px solid var(--section-border);
     border-radius: var(--radius);
-    background: rgba(255, 255, 255, 0.92);
+    background: var(--section-background);
     box-shadow: var(--shadow);
     scroll-margin-top: 7rem;
 }
@@ -618,9 +880,7 @@ section p {
     gap: clamp(20px, 4vw, 60px);
     overflow: hidden;
     padding: clamp(30px, 6vw, 78px);
-    background:
-        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.72), transparent 18rem),
-        linear-gradient(125deg, #FFFFFF 4%, #FBF2F1 56%, #F0DDDF 100%);
+    background: var(--hero-background);
 }
 
 .hero::before {
@@ -723,6 +983,14 @@ section p {
     box-shadow: 0 28px 55px rgba(69, 59, 61, 0.23);
     color: var(--white);
     isolation: isolate;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero__visual:hover .hero-art-card {
+        transform: perspective(900px) rotateY(-2deg) translateY(-3px);
+        box-shadow: 0 32px 60px rgba(69, 59, 61, 0.25);
+    }
 }
 
 .hero-art-card::before,
@@ -797,9 +1065,9 @@ section p {
     justify-self: end;
     margin-top: -8px;
     padding: 10px 15px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--section-border);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
+    background: var(--location-background);
     box-shadow: 0 8px 22px rgba(69, 59, 61, 0.12);
     color: var(--ink);
     font-size: 0.76rem;
@@ -823,7 +1091,7 @@ section p {
     padding: clamp(20px, 2.5vw, 28px);
     border: 1px solid rgba(143, 88, 97, 0.13);
     border-radius: 18px;
-    background: linear-gradient(145deg, #FFFFFF, #FBF5F4);
+    background: var(--service-background);
     box-shadow: 0 7px 20px rgba(69, 59, 61, 0.04);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -842,7 +1110,7 @@ section p {
 }
 
 .service:hover {
-    transform: translateY(-4px);
+    transform: perspective(900px) translateY(-4px) rotateX(0.4deg);
     border-color: rgba(143, 88, 97, 0.3);
     box-shadow: var(--shadow-hover);
 }
@@ -888,7 +1156,7 @@ section p {
     padding: clamp(20px, 3vw, 30px);
     border: 1px solid rgba(143, 88, 97, 0.12);
     border-radius: 18px;
-    background: linear-gradient(145deg, #FFFFFF, #FBF7F6);
+    background: var(--review-background);
     box-shadow: 0 8px 24px rgba(69, 59, 61, 0.045);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -900,7 +1168,7 @@ section p {
 
 .review h3 {
     margin-bottom: 12px;
-    color: #A66F4A;
+    color: var(--accent-text);
     font-family: "DM Sans", sans-serif;
     font-size: 0.9rem;
     letter-spacing: 0.16em;
@@ -924,9 +1192,7 @@ section p {
     align-items: center;
     gap: clamp(28px, 6vw, 80px);
     overflow: hidden;
-    background:
-        radial-gradient(circle at 100% 0, rgba(206, 173, 178, 0.2), transparent 23rem),
-        var(--white);
+    background: var(--contact-background);
 }
 
 .contact-section__intro h2 {
@@ -939,7 +1205,7 @@ section p {
     padding: clamp(24px, 4vw, 38px);
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 20px;
-    background: linear-gradient(145deg, var(--ink), #5B4C4F);
+    background: var(--contact-card-background);
     box-shadow: 0 20px 44px rgba(69, 59, 61, 0.18);
     color: var(--white);
 }
@@ -968,7 +1234,7 @@ section p {
 
 .contact-card__label {
     margin: 20px 0 5px;
-    color: var(--rose) !important;
+    color: var(--contact-accent) !important;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -1000,7 +1266,7 @@ section p {
 
 .site-footer {
     padding: 34px clamp(20px, 5vw, 72px) 24px;
-    background: var(--ink);
+    background: var(--footer-background);
     color: var(--white);
 }
 
@@ -1047,6 +1313,55 @@ section p {
 
 .site-footer__links a:hover {
     color: var(--rose);
+}
+
+.site-footer__appearance {
+    grid-column: 1 / -1;
+    justify-self: end;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.84rem;
+}
+
+.site-footer__appearance summary {
+    width: fit-content;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-footer__appearance summary:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+}
+
+.site-footer__appearance[open] summary {
+    margin-bottom: 10px;
+}
+
+.site-footer__appearance-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-footer__appearance-options button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.site-footer__appearance-options button:hover,
+.site-footer__appearance-options button[aria-pressed="true"] {
+    border-color: var(--button-primary-background);
+    background: var(--button-primary-background);
+    color: var(--button-text);
 }
 
 .site-footer__copyright {
@@ -1103,6 +1418,42 @@ html.js .reveal {
 html.js .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+@keyframes page-enter-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes page-enter-visual {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+html.js header .brand {
+    animation: page-enter-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.js .hero.is-visible .hero__copy {
+    animation: page-enter-up 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+html.js .hero.is-visible .hero__visual {
+    animation: page-enter-visual 0.78s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s both;
 }
 
 @keyframes breathe {
@@ -1248,6 +1599,10 @@ html.js .reveal.is-visible {
     .site-footer__links {
         justify-content: flex-start;
     }
+
+    .site-footer__appearance {
+        justify-self: start;
+    }
 }
 
 @media (max-width: 560px) {
@@ -1340,6 +1695,60 @@ html.js .reveal.is-visible {
         width: 40px;
         height: 40px;
     }
+}
+
+html[data-contrast="high"] header,
+html[data-contrast="high"] section,
+html[data-contrast="high"] .service,
+html[data-contrast="high"] .review {
+    border-width: 2px;
+    border-color: var(--ink);
+    box-shadow: none;
+}
+
+html[data-contrast="high"] header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+html[data-contrast="high"] .contact-card,
+html[data-contrast="high"] .section-guide {
+    border: 2px solid var(--white);
+    box-shadow: none;
+}
+
+html[data-contrast="high"] .section-guide__scroll-thumb {
+    background: var(--rose-deep);
+    box-shadow: none;
+}
+
+html[data-contrast="high"] .section-guide__links a[aria-current="location"] {
+    border: 2px solid var(--rose-deep);
+    background: transparent;
+}
+
+html[data-contrast="high"] .site-nav__links a,
+html[data-contrast="high"] .section-guide__links a,
+html[data-contrast="high"] .site-footer__links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+html[data-contrast="high"] .site-nav__booking,
+html[data-contrast="high"] .button,
+html[data-contrast="high"] .menu-toggle,
+html[data-contrast="high"] .section-guide__toggle,
+html[data-contrast="high"] .section-guide__close,
+html[data-contrast="high"] .site-footer__appearance-options button,
+html[data-contrast="high"] #backToTop {
+    border: 2px solid currentColor;
+    box-shadow: none;
+}
+
+html[data-contrast="high"] .hero-art-card {
+    border: 2px solid var(--white);
+    background: var(--contact-card-background);
+    box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

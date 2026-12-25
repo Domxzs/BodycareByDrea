@@ -63,7 +63,14 @@
                     </svg>
                 </button>
             </div>
-            <ul class="section-guide__links">
+            <div class="section-guide__list">
+                <div class="section-guide__scroll-track">
+                    <button class="section-guide__scroll-thumb" type="button" role="slider"
+                            aria-label="Page scroll position" aria-orientation="vertical"
+                            aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0" aria-valuetext="Top of page"></button>
+                </div>
+                <ul class="section-guide__links">
                 <li>
                     <a href="#home">
                         <span class="section-guide__indicator" aria-hidden="true"></span>
@@ -100,7 +107,8 @@
                         <span class="section-guide__label">Contact</span>
                     </a>
                 </li>
-            </ul>
+                </ul>
+            </div>
         </nav>
     </aside>
 
@@ -398,6 +406,13 @@
                 <a href="#contact">Contact</a>
                 <span>Text or call Drea: 07522 866323</span>
             </div>
+            <details class="site-footer__appearance">
+                <summary>Display settings</summary>
+                <div class="site-footer__appearance-options">
+                    <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+                    <button id="contrastToggle" type="button" aria-pressed="false">High contrast</button>
+                </div>
+            </details>
             <p class="site-footer__copyright">&copy; 2026 Bodycare by Drea. All rights reserved.</p>
         </div>
     </footer>
@@ -416,11 +431,41 @@
         const sectionGuide = document.getElementById("section-guide");
         const sectionGuideToggle = document.querySelector(".section-guide__toggle");
         const sectionGuideClose = document.querySelector(".section-guide__close");
+        const sectionGuideScrollTrack = document.querySelector(".section-guide__scroll-track");
+        const sectionGuideScrollThumb = document.querySelector(".section-guide__scroll-thumb");
         const sectionGuideToggleLabel = document.querySelector(".section-guide__toggle-label");
         const sectionGuideBackdrop = document.querySelector(".section-guide__backdrop");
+        const themeToggle = document.getElementById("themeToggle");
+        const contrastToggle = document.getElementById("contrastToggle");
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
         const navLinks = document.querySelectorAll('header nav a[href^="#"]');
         const sectionGuideLinks = document.querySelectorAll(".section-guide__links a[href^='#']");
         const sections = document.querySelectorAll("main section[id]");
+
+        const updateThemeColor = () => {
+            if (document.documentElement.dataset.contrast === "high"
+                && document.documentElement.dataset.theme !== "dark") {
+                themeColorMeta.content = "#FFFFFF";
+            } else {
+                themeColorMeta.content = document.documentElement.dataset.theme === "dark"
+                    ? "#211D1F"
+                    : "#FAF7F6";
+            }
+        };
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.dataset.theme !== "dark";
+            document.documentElement.dataset.theme = isDark ? "dark" : "light";
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            updateThemeColor();
+        });
+
+        contrastToggle.addEventListener("click", () => {
+            const isHighContrast = document.documentElement.dataset.contrast !== "high";
+            document.documentElement.dataset.contrast = isHighContrast ? "high" : "normal";
+            contrastToggle.setAttribute("aria-pressed", String(isHighContrast));
+            updateThemeColor();
+        });
 
         const setNavigationOpen = (isOpen) => {
             menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -449,6 +494,164 @@
         };
 
         setSectionGuideOpen(false, false);
+
+        let sectionGuideHoverTimeout;
+        sectionGuide.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "touch" || window.innerWidth <= 1400) {
+                return;
+            }
+
+            window.clearTimeout(sectionGuideHoverTimeout);
+            sectionGuide.classList.add("is-hovered");
+        });
+        sectionGuide.addEventListener("pointerleave", (event) => {
+            if (event.pointerType === "touch" || window.innerWidth <= 1400) {
+                return;
+            }
+
+            window.clearTimeout(sectionGuideHoverTimeout);
+            sectionGuideHoverTimeout = window.setTimeout(() => {
+                sectionGuide.classList.remove("is-hovered");
+            }, 160);
+        });
+        sectionGuide.addEventListener("focusin", () => {
+            window.clearTimeout(sectionGuideHoverTimeout);
+        });
+
+        let sectionGuideThumbDrag = null;
+        let sectionGuideTrackHeight = 0;
+        const updateSectionGuideProgress = () => {
+            const maxScroll = Math.max(
+                0,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+            const progress = maxScroll > 0
+                ? Math.max(0, Math.min(1, window.scrollY / maxScroll))
+                : 0;
+            const value = Math.round(progress * 100);
+
+            sectionGuideScrollThumb.style.top = `${progress * sectionGuideTrackHeight}px`;
+            sectionGuideScrollThumb.setAttribute("aria-valuenow", String(value));
+            sectionGuideScrollThumb.setAttribute(
+                "aria-valuetext",
+                value === 0 ? "Top of page" : value === 100 ? "Bottom of page" : `${value}% down the page`
+            );
+        };
+
+        let sectionGuideProgressFrame = 0;
+        const scheduleSectionGuideProgressUpdate = () => {
+            if (sectionGuideProgressFrame) {
+                return;
+            }
+
+            sectionGuideProgressFrame = window.requestAnimationFrame(() => {
+                sectionGuideProgressFrame = 0;
+                sectionGuideTrackHeight = sectionGuideScrollTrack.clientHeight;
+                updateSectionGuideProgress();
+            });
+        };
+
+        sectionGuideScrollThumb.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "mouse" && event.button !== 0) {
+                return;
+            }
+
+            const maxScroll = Math.max(
+                0,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+            const drag = {
+                pointerId: event.pointerId,
+                startY: event.clientY,
+                startScrollY: window.scrollY,
+                scrollScale: maxScroll / Math.max(sectionGuideScrollTrack.clientHeight, 1),
+                previousScrollBehavior: document.documentElement.style.scrollBehavior
+            };
+            sectionGuideThumbDrag = drag;
+            sectionGuide.classList.add("is-dragging");
+            sectionGuideScrollThumb.classList.add("is-dragging");
+            document.documentElement.style.scrollBehavior = "auto";
+            sectionGuideScrollThumb.setPointerCapture(event.pointerId);
+            event.preventDefault();
+        });
+
+        sectionGuideScrollThumb.addEventListener("pointermove", (event) => {
+            const drag = sectionGuideThumbDrag;
+            if (!drag || event.pointerId !== drag.pointerId) {
+                return;
+            }
+
+            event.preventDefault();
+            const maxScroll = Math.max(
+                0,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+            const scrollY = Math.min(
+                maxScroll,
+                Math.max(0, drag.startScrollY + (event.clientY - drag.startY) * drag.scrollScale)
+            );
+            window.scrollTo(0, scrollY);
+        });
+
+        const finishSectionGuideThumbDrag = (event) => {
+            const drag = sectionGuideThumbDrag;
+            if (!drag || event.pointerId !== drag.pointerId) {
+                return;
+            }
+
+            sectionGuideThumbDrag = null;
+            sectionGuide.classList.remove("is-dragging");
+            sectionGuideScrollThumb.classList.remove("is-dragging");
+            document.documentElement.style.scrollBehavior = drag.previousScrollBehavior;
+        };
+
+        sectionGuideScrollThumb.addEventListener("pointerup", finishSectionGuideThumbDrag);
+        sectionGuideScrollThumb.addEventListener("pointercancel", finishSectionGuideThumbDrag);
+        sectionGuideScrollThumb.addEventListener("keydown", (event) => {
+            const maxScroll = Math.max(
+                0,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+            const pageStep = window.innerHeight * 0.85;
+            let scrollY;
+
+            switch (event.key) {
+                case "ArrowDown":
+                case "ArrowRight":
+                    scrollY = window.scrollY + Math.max(1, maxScroll * 0.02);
+                    break;
+                case "ArrowUp":
+                case "ArrowLeft":
+                    scrollY = window.scrollY - Math.max(1, maxScroll * 0.02);
+                    break;
+                case "PageDown":
+                    scrollY = window.scrollY + pageStep;
+                    break;
+                case "PageUp":
+                    scrollY = window.scrollY - pageStep;
+                    break;
+                case "Home":
+                    scrollY = 0;
+                    break;
+                case "End":
+                    scrollY = maxScroll;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+            window.scrollTo({
+                top: Math.max(0, Math.min(maxScroll, scrollY)),
+                behavior: "auto"
+            });
+        });
+
+        window.addEventListener("scroll", scheduleSectionGuideProgressUpdate, { passive: true });
+        window.addEventListener("resize", scheduleSectionGuideProgressUpdate);
+        const sectionGuideResizeObserver = new ResizeObserver(scheduleSectionGuideProgressUpdate);
+        sectionGuideResizeObserver.observe(document.body);
+        scheduleSectionGuideProgressUpdate();
 
         menuToggle.addEventListener("click", () => {
             setNavigationOpen(menuToggle.getAttribute("aria-expanded") !== "true");
